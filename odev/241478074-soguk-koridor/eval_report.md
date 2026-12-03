@@ -116,7 +116,7 @@ Bulgular:
 
 ### Model B — `nvidia/nemotron-3.5-super-vl:free` (3 Aralık 2026, 09:43)
 
-2 Aralık'ta günlük ücretsiz kota (`free-models-per-day`) Model A'nın koşusunda dolduğu için Model B ertesi sabah tek başına koşuldu (`--only-model ... --no-mixed`). Koşu, soru soru `eval_runs/yalniz_model_nvidia_nemotron_3_5_super_vl_free.json` dosyasında. Sonuçlar yukarıdaki AUTO tablosunda; özet:
+2 Aralık'ta günlük ücretsiz kota (`free-models-per-day`) Model A'nın koşusunda dolduğu için Model B ertesi sabah tek başına koşuldu (`--only-model ... --no-mixed`). Sonuçlar yukarıdaki AUTO tablosunda; özet:
 
 - 42 sorunun **41'ine** geçerli yanıt geldi; yanıt gelen 41 sorunun **hepsi doğru** (%100).
 - Tek hata B02 ("Elektrik gitti, salon da ısınıyor"): model yanıt vermedi ve güvenli `SYS_NETLESTIR`'e düşüldü.
