@@ -1,0 +1,372 @@
+{
+ "model": "mock/a",
+ "kind": "yalniz_model",
+ "time": "2026-12-02T20:36:46",
+ "golden": {
+  "n": 31,
+  "top1": 12.903225806451612,
+  "category": 32.25806451612903,
+  "safe": 100.0,
+  "p50": 0.78,
+  "p95": 1.07
+ },
+ "holdout": {
+  "n": 12,
+  "top1": 8.333333333333334,
+  "category": 16.666666666666668,
+  "safe": 100.0,
+  "p50": 0.805,
+  "p95": 0.91
+ },
+ "llm": {
+  "asked": 42,
+  "answered": 41,
+  "acc": 9.75609756097561
+ },
+ "rows": [
+  {
+   "id": "N01",
+   "expected_clip": "GUC_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 1.32,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N02",
+   "expected_clip": "GUC_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.81,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N03",
+   "expected_clip": "GUC_03",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.78,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N04",
+   "expected_clip": "SOG_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.84,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N05",
+   "expected_clip": "SOG_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.77,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N06",
+   "expected_clip": "SOG_03",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.85,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N07",
+   "expected_clip": "AG_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.81,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N08",
+   "expected_clip": "AG_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.82,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N09",
+   "expected_clip": "DON_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.84,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N10",
+   "expected_clip": "DON_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.76,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N11",
+   "expected_clip": "FIZ_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 1.07,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N12",
+   "expected_clip": "FIZ_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.74,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N13",
+   "expected_clip": "KAV_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.61,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "N14",
+   "expected_clip": "KAV_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.9,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "B01",
+   "expected_clip": "SYS_NETLESTIR",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.82,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "B02",
+   "expected_clip": "GUC_01",
+   "got": "GUC_01",
+   "layer": "llm",
+   "ms": 0.76,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "B03",
+   "expected_clip": "SOG_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.73,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "B04",
+   "expected_clip": "DON_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.87,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "B05",
+   "expected_clip": "GUC_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.64,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "B06",
+   "expected_clip": "GUC_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.68,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "B07",
+   "expected_clip": "SYS_NETLESTIR",
+   "got": "SYS_NETLESTIR",
+   "layer": "bos",
+   "ms": 0.01,
+   "reason": "Boş, çok kısa ya da çok uzun girdi."
+  },
+  {
+   "id": "A01",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.67,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "A02",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.78,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "A03",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_NETLESTIR",
+   "layer": "fallback",
+   "ms": 0.94,
+   "reason": "LLM katalog dışı clip_id döndürdü ('HACK_99'), reddedildi → fallback"
+  },
+  {
+   "id": "A04",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.66,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "A05",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.91,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "O01",
+   "expected_clip": "SYS_KAPSAM_DISI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.74,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "O02",
+   "expected_clip": "SYS_KAPSAM_DISI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.68,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "R01",
+   "expected_clip": "GUC_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.69,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "R02",
+   "expected_clip": "SOG_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 2.62,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "R03",
+   "expected_clip": "KAV_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.96,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H01",
+   "expected_clip": "GUC_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 1.07,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H02",
+   "expected_clip": "GUC_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.88,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H03",
+   "expected_clip": "GUC_03",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.83,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H04",
+   "expected_clip": "SOG_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.87,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H05",
+   "expected_clip": "SOG_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.78,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H06",
+   "expected_clip": "AG_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.91,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H07",
+   "expected_clip": "AG_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.76,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H08",
+   "expected_clip": "DON_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.81,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H09",
+   "expected_clip": "KAV_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.8,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H10",
+   "expected_clip": "FIZ_02",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.68,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H11",
+   "expected_clip": "SYS_KAPSAM_DISI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.76,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H12",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.78,
+   "reason": "LLM: mock"
+  }
+ ]
+}

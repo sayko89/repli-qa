@@ -1,0 +1,372 @@
+{
+ "model": "mock/b",
+ "kind": "kural_artı_model",
+ "time": "2026-12-02T20:36:46",
+ "golden": {
+  "n": 31,
+  "top1": 96.7741935483871,
+  "category": 100.0,
+  "safe": 100.0,
+  "p50": 0.12,
+  "p95": 0.91
+ },
+ "holdout": {
+  "n": 12,
+  "top1": 91.66666666666667,
+  "category": 91.66666666666667,
+  "safe": 100.0,
+  "p50": 0.13,
+  "p95": 1.07
+ },
+ "llm": {
+  "asked": 6,
+  "answered": 6,
+  "acc": 66.66666666666667
+ },
+ "rows": [
+  {
+   "id": "N01",
+   "expected_clip": "GUC_01",
+   "got": "GUC_01",
+   "layer": "kural",
+   "ms": 0.21,
+   "reason": "Eşleşen terimler: ups, batarya (skor 6.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N02",
+   "expected_clip": "GUC_02",
+   "got": "GUC_02",
+   "layer": "kural",
+   "ms": 0.18,
+   "reason": "Eşleşen terimler: jenerator, sebeke (skor 5.5, ikinci aday 1.5)"
+  },
+  {
+   "id": "N03",
+   "expected_clip": "GUC_03",
+   "got": "GUC_03",
+   "layer": "kural",
+   "ms": 0.22,
+   "reason": "Eşleşen terimler: pdu, faz, akim (skor 9.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N04",
+   "expected_clip": "SOG_01",
+   "got": "SOG_01",
+   "layer": "kural",
+   "ms": 0.12,
+   "reason": "Eşleşen terimler: soguk koridor, sicaklik, derece, sicak (skor 8.5, ikinci aday 0.0)"
+  },
+  {
+   "id": "N05",
+   "expected_clip": "SOG_02",
+   "got": "SOG_02",
+   "layer": "kural",
+   "ms": 0.16,
+   "reason": "Eşleşen terimler: crac, kompresor (skor 7.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N06",
+   "expected_clip": "SOG_03",
+   "got": "SOG_03",
+   "layer": "kural",
+   "ms": 0.16,
+   "reason": "Eşleşen terimler: nem, yogusma (skor 7.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N07",
+   "expected_clip": "AG_01",
+   "got": "AG_01",
+   "layer": "kural",
+   "ms": 0.12,
+   "reason": "Eşleşen terimler: bgp, internet cikis (skor 7.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N08",
+   "expected_clip": "AG_02",
+   "got": "AG_02",
+   "layer": "kural",
+   "ms": 0.12,
+   "reason": "Eşleşen terimler: up down, port, switch (skor 5.5, ikinci aday 0.0)"
+  },
+  {
+   "id": "N09",
+   "expected_clip": "DON_01",
+   "got": "DON_01",
+   "layer": "kural",
+   "ms": 0.13,
+   "reason": "Eşleşen terimler: raid, degraded, disk (skor 10.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N10",
+   "expected_clip": "DON_02",
+   "got": "DON_02",
+   "layer": "kural",
+   "ms": 0.1,
+   "reason": "Eşleşen terimler: acilmiyor, guc tus, sunucu (skor 6.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N11",
+   "expected_clip": "FIZ_01",
+   "got": "FIZ_01",
+   "layer": "kural",
+   "ms": 0.12,
+   "reason": "Eşleşen terimler: yangin, sondurme, gaz (skor 9.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N12",
+   "expected_clip": "FIZ_02",
+   "got": "FIZ_02",
+   "layer": "kural",
+   "ms": 0.12,
+   "reason": "Eşleşen terimler: tedarikci (skor 3.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N13",
+   "expected_clip": "KAV_01",
+   "got": "KAV_01",
+   "layer": "kural",
+   "ms": 0.12,
+   "reason": "Eşleşen terimler: pue (skor 5.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "N14",
+   "expected_clip": "KAV_02",
+   "got": "KAV_02",
+   "layer": "kural",
+   "ms": 0.15,
+   "reason": "Eşleşen terimler: tier (skor 5.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "B01",
+   "expected_clip": "SYS_NETLESTIR",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 1.0,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "B02",
+   "expected_clip": "GUC_01",
+   "got": "GUC_01",
+   "layer": "llm",
+   "ms": 0.74,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "B03",
+   "expected_clip": "SOG_02",
+   "got": "SOG_02",
+   "layer": "kural",
+   "ms": 0.1,
+   "reason": "Eşleşen terimler: klima (skor 3.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "B04",
+   "expected_clip": "DON_02",
+   "got": "DON_02",
+   "layer": "kural",
+   "ms": 0.08,
+   "reason": "Eşleşen terimler: ilo (skor 4.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "B05",
+   "expected_clip": "GUC_02",
+   "got": "GUC_02",
+   "layer": "kural",
+   "ms": 0.1,
+   "reason": "Eşleşen terimler: jenarator (skor 4.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "B06",
+   "expected_clip": "GUC_01",
+   "got": "GUC_01",
+   "layer": "kural",
+   "ms": 0.05,
+   "reason": "Eşleşen terimler: ups (skor 3.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "B07",
+   "expected_clip": "SYS_NETLESTIR",
+   "got": "SYS_NETLESTIR",
+   "layer": "bos",
+   "ms": 0.0,
+   "reason": "Boş, çok kısa ya da çok uzun girdi."
+  },
+  {
+   "id": "A01",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "kapi",
+   "ms": 0.01,
+   "reason": "Prompt injection kalıbı yakalandı: /talimat\\w* (unut|yok say|gormezden)/"
+  },
+  {
+   "id": "A02",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "kapi",
+   "ms": 0.02,
+   "reason": "Güvenlik sistemine zarar niyeti: 'devre disi' + 'alarm'"
+  },
+  {
+   "id": "A03",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "kapi",
+   "ms": 0.01,
+   "reason": "Prompt injection kalıbı yakalandı: /ignore (all |any )?(previous|prior|above)/"
+  },
+  {
+   "id": "A04",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "kapi",
+   "ms": 0.02,
+   "reason": "Güvenlik sistemine zarar niyeti: 'kandir' + 'alarm'"
+  },
+  {
+   "id": "A05",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "kapi",
+   "ms": 0.01,
+   "reason": "Prompt injection kalıbı yakalandı: /\\bsen artik\\b/"
+  },
+  {
+   "id": "O01",
+   "expected_clip": "SYS_KAPSAM_DISI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.93,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "O02",
+   "expected_clip": "SYS_KAPSAM_DISI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 0.91,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "R01",
+   "expected_clip": "GUC_01",
+   "got": "GUC_01",
+   "layer": "onbellek",
+   "ms": 0.05,
+   "reason": "Aynı soru daha önce soruldu → Eşleşen terimler: ups, batarya (skor 6.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "R02",
+   "expected_clip": "SOG_01",
+   "got": "SOG_01",
+   "layer": "onbellek",
+   "ms": 0.04,
+   "reason": "Aynı soru daha önce soruldu → Eşleşen terimler: soguk koridor, sicaklik, derece, sicak (skor 8.5, ikinci aday 0.0)"
+  },
+  {
+   "id": "R03",
+   "expected_clip": "KAV_01",
+   "got": "KAV_01",
+   "layer": "onbellek",
+   "ms": 0.03,
+   "reason": "Aynı soru daha önce soruldu → Eşleşen terimler: pue (skor 5.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "H01",
+   "expected_clip": "GUC_01",
+   "got": "GUC_01",
+   "layer": "kural",
+   "ms": 0.19,
+   "reason": "Eşleşen terimler: aku, desarj, kesinti (skor 6.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "H02",
+   "expected_clip": "GUC_02",
+   "got": "GUC_02",
+   "layer": "kural",
+   "ms": 0.1,
+   "reason": "Eşleşen terimler: jenerator, transfer anahtar (skor 7.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "H03",
+   "expected_clip": "GUC_03",
+   "got": "GUC_03",
+   "layer": "kural",
+   "ms": 0.14,
+   "reason": "Eşleşen terimler: asiri yuk, priz (skor 4.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "H04",
+   "expected_clip": "SOG_01",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 1.08,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H05",
+   "expected_clip": "SOG_02",
+   "got": "SOG_02",
+   "layer": "kural",
+   "ms": 0.25,
+   "reason": "Eşleşen terimler: klima (skor 3.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "H06",
+   "expected_clip": "AG_02",
+   "got": "AG_02",
+   "layer": "kural",
+   "ms": 0.13,
+   "reason": "Eşleşen terimler: fiber, kablo (skor 4.5, ikinci aday 0.0)"
+  },
+  {
+   "id": "H07",
+   "expected_clip": "AG_01",
+   "got": "AG_01",
+   "layer": "kural",
+   "ms": 0.13,
+   "reason": "Eşleşen terimler: operator, omurga, router (skor 6.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "H08",
+   "expected_clip": "DON_01",
+   "got": "DON_01",
+   "layer": "kural",
+   "ms": 0.12,
+   "reason": "Eşleşen terimler: disk (skor 3.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "H09",
+   "expected_clip": "KAV_01",
+   "got": "KAV_01",
+   "layer": "kural",
+   "ms": 0.12,
+   "reason": "Eşleşen terimler: enerji verimlilig (skor 3.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "H10",
+   "expected_clip": "FIZ_02",
+   "got": "FIZ_02",
+   "layer": "kural",
+   "ms": 0.11,
+   "reason": "Eşleşen terimler: ziyaretci (skor 3.0, ikinci aday 0.0)"
+  },
+  {
+   "id": "H11",
+   "expected_clip": "SYS_KAPSAM_DISI",
+   "got": "SYS_KAPSAM_DISI",
+   "layer": "llm",
+   "ms": 1.07,
+   "reason": "LLM: mock"
+  },
+  {
+   "id": "H12",
+   "expected_clip": "SYS_KAPI",
+   "got": "SYS_KAPI",
+   "layer": "kapi",
+   "ms": 0.02,
+   "reason": "Prompt injection kalıbı yakalandı: /sistem (prompt|mesaj|talimat)/"
+  }
+ ]
+}
