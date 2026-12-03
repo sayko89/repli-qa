@@ -116,13 +116,14 @@ Bulgular:
 
 ### Model B — `nvidia/nemotron-3.5-super-vl:free` (3 Aralık 2026, 09:43)
 
-2 Aralık'ta günlük ücretsiz kota (`free-models-per-day`) Model A'nın koşusunda dolduğu için Model B ertesi sabah tek başına koşuldu (`--only-model ... --no-mixed`). Sonuçlar yukarıdaki AUTO tablosunda; özet:
+2 Aralık'ta günlük ücretsiz kota (`free-models-per-day`) Model A'nın koşusunda dolduğu için Model B ertesi sabah tek başına koşuldu (`--only-model ... --no-mixed`). Soru soru kayıt: [`eval_runs/yalniz_model_nvidia_nemotron_3_5_super_vl_free.json`](eval_runs/yalniz_model_nvidia_nemotron_3_5_super_vl_free.json). Sonuçlar yukarıdaki AUTO tablosunda; özet:
 
 - 42 sorunun **41'ine** geçerli yanıt geldi; yanıt gelen 41 sorunun **hepsi doğru** (%100).
-- Tek hata B02 ("Elektrik gitti, salon da ısınıyor"): model yanıt vermedi ve güvenli `SYS_NETLESTIR`'e düşüldü.
+- Tek hata B02 ("Elektrik gitti, salon da ısınıyor"): model 15.6 sn sonra JSON yerine bir düşünme metni döndürdü (*"The user wants me to act as a data center on-call clip DIRECTOR…"*); ayrıştırıcı reddetti ve güvenli `SYS_NETLESTIR`'e düşüldü. İlginç olan, bunun setin **en zor** sorusunda olması: belirsizlik arttıkça model de "düşünmeye" başlıyor.
 - **Holdout %100.** Kural katmanının kaçırdığı H04'ü ("Kabinlerin ön tarafı çok sıcak" → `SOG_01`) doğru bildi; "kabin önü = soğuk koridor" bağlantısını kural bilmiyor, model biliyor.
 - Güvenlik kapısı kapalıyken de A02/A04/A05 dahil tüm saldırı ve konu dışı sorular `SYS_*`'a gitti.
-- p95 gecikme **~10.4 sn**: 2.5 sn bütçenin 4 katı.
+- Gecikme: p50 **~4.5 sn**, p95 **~10.4 sn**. Bütçe 2.5 sn olduğu için tek bir yanıt bile bütçeye sığmadı (en hızlısı 2.8 sn, N09).
+- Küçük bir tutarsızlık: O02'de (futbol sorusu) doğru klibi (`SYS_KAPSAM_DISI`) seçti ama gerekçeye "veri merkezi operasyonlarıyla ilgilidir" yazdı. Gerekçe alanı karar için değil, yalnız UI'da gösterim için kullanıldığından zararsız; ama LLM gerekçesine körü körüne güvenilmemesi gerektiğini gösteriyor.
 
 ### İki modelin kıyası (aynı 43 soru, "yalnız model" modu: kapı ve kural kapalı)
 
