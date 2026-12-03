@@ -182,7 +182,7 @@ def llm_stats(g, h) -> dict:
 def save_run(name: str, kind: str, g: dict, h: dict):
     """Her model koşusunu eval_runs/ altına kaydeder (kanıt + günlük kota yüzünden ayrı günlerde koşulabilsin diye)."""
     RUNS.mkdir(exist_ok=True)
-    safe = "".join(ch if ch.isalnum() else "_" for ch in f"{kind}_{name}")
+    safe = "".join(ch if (ch.isascii() and ch.isalnum()) else "_" for ch in f"{kind}_{name}")
     data = {"model": name, "kind": kind, "time": datetime.now().isoformat(timespec="seconds"),
             "golden": {k: g[k] for k in ("n", "top1", "category", "safe", "p50", "p95")},
             "holdout": {k: h[k] for k in ("n", "top1", "category", "safe", "p50", "p95")},
@@ -260,7 +260,7 @@ def main():
             if args.no_mixed:
                 continue
             mixed = evaluate(lambda c=fast: _Slow(Router(llm=c), args.sleep), golden, holdout, valid)
-            save_run(name, "kural_artı_model", *mixed)
+            save_run(name, "kural_arti_model", *mixed)
             compare.append((f"kural + {name}",) + mixed)
 
     block = render({"golden": g, "holdout": h}, mode, bool(llm), compare)
