@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soğuk Koridor · veri merkezi nöbet klip rehberi</title>
+<!-- lite-youtube-embed 0.3.4 (Apache-2.0, Paul Irish): hızlı açılan YouTube gömme bileşeni, vendor/ altında -->
+<link rel="stylesheet" href="vendor/lite-youtube-embed/lite-yt-embed.css">
+<script src="vendor/lite-youtube-embed/lite-yt-embed.js"></script>
 <style>
   :root {
     --bg: #050b14; --panel: #0a1524; --panel2: #0d1b2e; --line: #16283f; --ink: #e6f1ff; --dim: #7b8ba3;
@@ -41,6 +44,8 @@
   .monitor.playing #wait, .monitor.card #wait { opacity: 0; }
   .monitor.playing #player { opacity: 1; pointer-events: auto; }
   .monitor.card #fallback-card { opacity: 1; pointer-events: auto; }
+  #player lite-youtube { max-width: none; width: 100%; height: 100%; background-color: #000; }
+  #player lite-youtube > div, #player iframe { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
   #fallback-card { display: grid; place-content: center; padding: 8%; background: radial-gradient(circle at 30% 20%, #1b1440, #050b14 70%); }
   #fallback-card h3 { margin: 0 0 12px; font-size: clamp(18px, 2.4vw, 28px); color: var(--sys); }
   #fallback-card p { margin: 0; font-size: clamp(14px, 1.6vw, 19px); color: var(--ink); max-width: 60ch; }
@@ -113,7 +118,7 @@
     <div class="hud"><span id="state-tag">BOŞTA</span><span id="clip-tag">—</span></div>
     <div class="monitor idle" id="monitor">
       <video id="wait" src="klipler/LOOP_TARAMA.mp4" loop muted playsinline autoplay></video>
-      <iframe id="player" title="Seçilen klip" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <div id="player" aria-label="Seçilen klip"></div>
       <div id="fallback-card"><h3 id="card-title"></h3><p id="card-text"></p></div>
       <div class="idle-hint">▸ panelde bir alarm mı var? aşağıya yaz</div>
     </div>
@@ -238,15 +243,35 @@ async function askRouter(query) {
   } finally { clearTimeout(timer); }
 }
 
-function embedUrl(c) {
+// lite-youtube-embed: önce kapak görseli anında görünür (bekleme döngüsünden geçiş hızlanır), sonra YouTube
+// oynatıcı API'si yüklenir. Aralık iki katmanda korunur: start/end parametreleri + API ile saniye kontrolü.
+let rangeTimer = null;
+function stopRangeGuard() { if (rangeTimer) { clearInterval(rangeTimer); rangeTimer = null; } }
+
+async function mountClip(c) {
+  stopRangeGuard();
+  player.innerHTML = "";
+  const el = document.createElement("lite-youtube");
+  el.setAttribute("videoid", c.video_id);
+  el.setAttribute("playlabel", c.title);
+  el.setAttribute("js-api", "");
   // Oynatılacak aralık daima katalogdan okunur (üretim yasağı): start_s → end_s.
-  return `https://www.youtube.com/embed/${c.video_id}?start=${c.start_s}&end=${c.end_s}&autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  el.setAttribute("params", `start=${c.start_s}&end=${c.end_s}&rel=0&modestbranding=1`);
+  player.appendChild(el);
+  try {
+    const yt = await el.getYTPlayer();
+    rangeTimer = setInterval(() => {
+      const t = yt.getCurrentTime ? yt.getCurrentTime() : 0;
+      if (t >= c.end_s) { yt.pauseVideo(); stopRangeGuard(); }      // aralığın sonunda dur
+      else if (t > 0 && t < c.start_s - 1) yt.seekTo(c.start_s, true); // aralık dışına kaydırılırsa geri al
+    }, 250);
+  } catch { /* API yüklenemezse lite-youtube kapak + tıkla-oynat olarak kalır */ }
 }
 
 async function ask(query) {
   $("send").disabled = true;
   document.querySelectorAll(".unit.on").forEach((u) => u.classList.remove("on"));
-  player.src = "about:blank";
+  stopRangeGuard(); player.innerHTML = "";
   setState("waiting");
   waitV.muted = false; waitV.currentTime = 0; waitV.play().catch(() => {});
 
@@ -257,8 +282,8 @@ async function ask(query) {
   waitV.muted = true;
 
   if (clip.kind === "youtube") {
-    player.src = embedUrl(clip);
     setState("playing");
+    mountClip(clip);
     $("clip-src").innerHTML = `Kaynak: <a href="${clip.source_url}&t=${clip.start_s}s" target="_blank" rel="noopener">${clip.source_title}</a> · ${fmt(clip.start_s)}–${fmt(clip.end_s)}`;
   } else {
     $("card-title").textContent = clip.title;

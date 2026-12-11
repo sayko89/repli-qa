@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from app import LLM, route_body, status  # noqa: E402
 
-SERVED = {"index.html", "catalog.json", "klipler/LOOP_TARAMA.mp4"}  # .env ve kaynak kod asla sunulmaz
+SERVED = {"index.html", "catalog.json", "klipler/LOOP_TARAMA.mp4",
+          "vendor/lite-youtube-embed/lite-yt-embed.js", "vendor/lite-youtube-embed/lite-yt-embed.css"}  # .env ve kaynak kod asla sunulmaz
 
 
 class Handler(SimpleHTTPRequestHandler):
