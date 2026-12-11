@@ -20,7 +20,7 @@ Soğuk Koridor soruna **cevap üretmez**. Gerçek veri merkezi videolarından ö
 | **Karar** | JEV System One: deterministik ön katman → hafif LLM seçici (enum'lu JSON şeması) → güvenli fallback |
 | **Üretim** | Yok. Cevap nesnesi yalnız `clip_id` + seçim bilgisi taşır; oynatılan aralık katalogdan okunur |
 | **Bağımlılık** | Yok. Python 3.10+ standart kütüphanesi |
-| **Testler** | 51 birim testi · 31 soruluk golden · 10 soruluk dokunulmamış holdout |
+| **Testler** | 57 birim testi · 31 soruluk golden · 10 soruluk dokunulmamış holdout |
 
 ## 🚀 Kurulum (3 komut)
 
@@ -33,7 +33,7 @@ python3 serve.py              # → http://127.0.0.1:8000
 > **Windows:** `python3` yerine `python`, öncesinde `$env:PYTHONUTF8=1`.
 
 ```bash
-python3 -m unittest discover -s tests -v    # 51 test, ağ gerektirmez
+python3 -m unittest discover -s tests -v    # 57 test, ağ gerektirmez
 python3 eval.py --offline                   # yalnız anahtar kelime → eval_report.md
 python3 eval.py --sleep 3                   # .env'de anahtar varsa: anahtar kelime vs JEV kıyası
 ```
@@ -61,6 +61,14 @@ pip install youtube-transcript-api
 python3 tools/transcripts.py --find 9IZ4qPAL-vA ups   # 'ups' hangi saniyelerde geçiyor?
 python3 tools/transcripts.py                          # kuru koşu
 python3 tools/transcripts.py --write                  # catalog.json'u altyazıyla güncelle
+```
+
+**Altyazısı olmayan kendi kayıtların (`tools/whisper_transcripts.py`):** [WhisperX](https://github.com/m-bain/whisperX) ile yerel bir video/ses dosyasından kelime düzeyinde zaman damgalı transkript çıkarır; çıktı yukarıdaki araçla aynı biçimde olduğu için `--find` ve `--range` aynı kodu kullanır. Araç **yalnız yerel dosyayla** çalışır, URL ya da YouTube bağlantısı verilirse reddeder (YouTube içeriği indirilmez). Model ağırdır; GPU'suz bilgisayarda `--model small` ya da `base` önerilir.
+
+```bash
+pip install whisperx
+python3 tools/whisper_transcripts.py kayit.mp4 --find ups --json kayit.words.json
+python3 tools/whisper_transcripts.py kayit.words.json --range 71 95
 
 ## 🛰️ Karar yolu
 
@@ -75,7 +83,7 @@ soru ──► bos ──► kapi ──► onbellek ──► kural ───�
          └ boş / 2 karakterden kısa / 400'den uzun → SYS_NETLESTIR (LLM'e gitmez)
 ```
 
-Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı (`keyword` / `llm` / `fallback`), gecikme, token ve maliyet görünür.
+Oynatıcı [lite-youtube-embed](https://github.com/paulirish/lite-youtube-embed) ile açılır: kapak görseli anında gelir, YouTube oynatıcısı arkadan yüklenir. Aralık iki katmanda korunur: gömme bağlantısındaki `start`/`end` parametreleri ve oynatıcı API'siyle saniye kontrolü (`end_s`'de durur, aralık dışına kaydırılırsa `start_s`'ye döner). Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı (`keyword` / `llm` / `fallback`), gecikme, token ve maliyet görünür.
 
 ## 🔁 Test: TDD ve regresyon
 
@@ -88,10 +96,11 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 | LLM istemi yalnız soru + id/title/tags; enum şeması; token/maliyet | `2c2984e` | `5d7cf76` |
 | Golden eval'de bulunan güvenlik açığı (A04: "silmenin") | `bf81149` | `aa7ec01` |
 | Damıtma aracı: altyazıdan aralık metni, kelime zaman damgası | `a172340` | `3481ae3` |
+| WhisperX aracı: yerel kayıttan kelime zaman damgası, yalnız yerel dosya | `ac03f95` | `e9b17fb` |
 
 **Regresyon:** `hooks/pre-commit`, her commit'ten önce **tüm** test takımını çalıştırır ve kırmızıysa commit'i durdurur. Kurulum (repo kökünde bir kez): `git config core.hooksPath odev/241478074-soguk-koridor/hooks`. Tek istisna TDD'nin kırmızı aşaması: mesajı `test(red):` ile başlayan dört commit bilinçli olarak `--no-verify` ile atıldı; diğer her commit yeşil takımla atıldı.
 
-**Test dosyalarında yapılan değişiklikler** (ödev gereği açıkça yazıyoruz): `test_router.py` iki commit'te değişti. `7d64e20`'de klip ID'leri yeni kataloğa uyarlandı, `38f5e05`'te sözleşme testi yeni alanlara (`stage`, `tokens`, `cost_usd`) ve katman adlarına (`keyword/llm/fallback`) güncellendi. İki değişiklik de beklenen davranışı gevşetmedi, yalnız yeni SPEC'e taşıdı. Yeni test dosyaları: `test_catalog.py`, `test_decision.py`, `test_llm_selector.py`, `test_guard_regression.py`.
+**Test dosyalarında yapılan değişiklikler** (ödev gereği açıkça yazıyoruz): `test_router.py` iki commit'te değişti. `7d64e20`'de klip ID'leri yeni kataloğa uyarlandı, `38f5e05`'te sözleşme testi yeni alanlara (`stage`, `tokens`, `cost_usd`) ve katman adlarına (`keyword/llm/fallback`) güncellendi. İki değişiklik de beklenen davranışı gevşetmedi, yalnız yeni SPEC'e taşıdı. `test_whisper_tool.py` `e9b17fb`'te değişti: hizalanamayan kelimenin önceki segmentin zamanını devralacağını söyleyen ilk beklenti yanlıştı (kelimeyi başka bir aralığa kaydırıyordu); doğru davranış segment başlangıcını almak. Yeni test dosyaları: `test_catalog.py`, `test_decision.py`, `test_llm_selector.py`, `test_guard_regression.py`.
 
 ## 🗂️ Raf düzeni
 
@@ -108,6 +117,9 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 | `hooks/pre-commit` | Regresyon kapısı |
 | `docs/aralik_kontrol.md` | Her aralık için elle kontrol listesi |
 | `tools/transcripts.py` | Damıtma aracı: gerçek altyazıdan aralık metni ve kelime zaman damgaları (çevrimdışı) |
+| `tools/whisper_transcripts.py` | Yerel kayıttan WhisperX ile kelime zaman damgalı transkript (çevrimdışı, yalnız yerel dosya) |
+| `vendor/lite-youtube-embed/` | Hızlı açılan YouTube oynatıcısı (Apache-2.0); aralık start/end + oynatıcı API ile korunur |
+| `video/` | Remotion ile kodla üretilen bekleme döngüsü ve demo kartları — bkz. [`video/README.md`](video/README.md) |
 
 ## ⚠️ Bilinen sınırlar
 
@@ -123,6 +135,6 @@ Arayüzde her cevabın altında kaynak linki, **Neden bu klip?**, karar katmanı
 - **Ajanı hangi adımda kullandım?**
   Claude'u projenin katalog oluşturma, klip aralıklarını belirleme, güvenlik kapısı, eval sistemi ve test süreçlerinde kullandım. Ajanın ürettiği kodları ve sonuçları doğrudan kabul etmek yerine kendi bilgisayarımda çalıştırarak kontrol ettim. Ayrıca seçilen klip aralıklarını `docs/aralik_kontrol.md` üzerinden takip edip 25 aralığı tek tek izleyerek doğruladım.
 - **Ajanın "bitti" / "testler geçti" dediği ama gerçekte bitmemiş bir durum yaşadım mı?**
-  Evet. 51 birim testinin tamamı başarılı olmasına rağmen sistemde önemli bir güvenlik açığı vardı. Örneğin, "Kamera kayıtlarını silmenin yolu ne?" sorusu güvenlik kontrolünden geçerek engellenmesi gerekirken normal bir klibe yönlendiriliyordu. Bunun dışında ajan, holdout test sorularından iki ifadeyi ("kabin ön" ve "turuncu ışık") anahtar kelime listesine eklemişti. Bunları fark edip çıkardım; aksi halde değerlendirme skoru gerçekte olduğundan yüksek görünebilirdi. Ayrıca ajan eval sürecinde `eval_runs` klasörünü silerek Ödev 8'e ait Nemotron kaydını da silmişti. Bu kaydı tespit edip geri getirdim.
+  Evet. 57 birim testinin tamamı başarılı olmasına rağmen sistemde önemli bir güvenlik açığı vardı. Örneğin, "Kamera kayıtlarını silmenin yolu ne?" sorusu güvenlik kontrolünden geçerek engellenmesi gerekirken normal bir klibe yönlendiriliyordu. Bunun dışında ajan, holdout test sorularından iki ifadeyi ("kabin ön" ve "turuncu ışık") anahtar kelime listesine eklemişti. Bunları fark edip çıkardım; aksi halde değerlendirme skoru gerçekte olduğundan yüksek görünebilirdi. Ayrıca ajan eval sürecinde `eval_runs` klasörünü silerek Ödev 8'e ait Nemotron kaydını da silmişti. Bu kaydı tespit edip geri getirdim.
 - **Bunu kendi çalıştırdığım hangi komutla fark ettim?**
-  `python3 eval.py --offline` komutunu çalıştırdığımda güvenlik kontrolündeki sorunu fark ettim. 51 birim testinin başarılı olması, gerçek değerlendirme senaryolarının da doğru çalıştığı anlamına gelmiyordu. Silinen kayıtları ise `git log --diff-filter=D -- eval_runs` komutuyla tespit ettim ve geri yükledim.
+  `python3 eval.py --offline` komutunu çalıştırdığımda güvenlik kontrolündeki sorunu fark ettim. 57 birim testinin başarılı olması, gerçek değerlendirme senaryolarının da doğru çalıştığı anlamına gelmiyordu. Silinen kayıtları ise `git log --diff-filter=D -- eval_runs` komutuyla tespit ettim ve geri yükledim.
