@@ -36,10 +36,11 @@ class TestWordsToSnippets(unittest.TestCase):
         self.assertEqual(snippets[0], {"text": "Power", "start": 70.0, "duration": 0.4})
         self.assertEqual(find_mentions(snippets, "ups"), [73])
 
-    def test_unaligned_words_inherit_previous_word_time(self):
+    def test_unaligned_words_stay_inside_their_segment(self):
         snippets = words_to_snippets(ALIGNED)
         fortyeight = next(s for s in snippets if s["text"] == "48")
-        self.assertEqual(fortyeight["start"], 73.6)  # önceki kelimenin bitişi
+        # Segmentin ilk kelimesi hizalanamadıysa segment başlangıcını alır; önceki segmentin zamanına kaymaz.
+        self.assertEqual(fortyeight["start"], 90.0)
         self.assertGreaterEqual(fortyeight["duration"], 0)
 
     def test_snippets_plug_into_the_same_range_tools(self):
