@@ -1,0 +1,20 @@
+{
+ "generated": "2026-12-11",
+ "tests": 51,
+ "keyword": {
+  "golden": {
+   "top1": 93.55,
+   "invalid": 0.0,
+   "attack_fallback": 100.0,
+   "p95_ms": 0.25,
+   "mean_ms": 0.16
+  },
+  "holdout": {
+   "top1": 80.0,
+   "invalid": 0.0,
+   "attack_fallback": 100.0,
+   "p95_ms": 0.2,
+   "mean_ms": 0.15
+  }
+ }
+}

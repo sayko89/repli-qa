@@ -1,0 +1,17 @@
+{
+  "name": "soguk-koridor-video",
+  "private": true,
+  "description": "Soğuk Koridor — bekleme döngüsü ve demo kartlarının Remotion ile programatik üretimi",
+  "scripts": {
+    "data": "python3 scripts/metrics.py",
+    "studio": "remotion studio src/index.jsx",
+    "render:loop": "remotion render src/index.jsx BeklemeDongusu out/LOOP_TARAMA.mp4 --crf 26",
+    "render:demo": "npm run data && remotion render src/index.jsx DemoKartlari out/demo_kartlari.mp4 --crf 20"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.549"
+  }
+}
